@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Om Samsat — Loket Pajak Pie 🛵🥧</title>
+<style>
+  *{box-sizing:border-box} body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#fff8e6;color:#2b2118;margin:0;padding:0 16px 40px}
+  header{max-width:720px;margin:24px auto 0;text-align:center}
+  h1{font-size:34px;margin:4px 0} .sub{color:#6b4d1f}
+  .card{max-width:720px;margin:16px auto;background:#fff;border:2px solid #d9a441;border-radius:14px;padding:18px;box-shadow:0 4px 0 #d9a441}
+  label{display:block;font-weight:700;margin:12px 0 4px}
+  input,textarea{width:100%;padding:10px;border:2px solid #c9a35c;border-radius:8px;font-size:16px;background:#fffdf5}
+  button{background:#b45309;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:17px;font-weight:800;cursor:pointer;width:100%}
+  button:hover{background:#92400e}
+  #tiket{display:none;text-align:center}
+  #nomor{font-size:52px;font-weight:900;letter-spacing:2px}
+  #stempel{display:inline-block;font-size:34px;font-weight:900;padding:10px 22px;border:5px solid;border-radius:12px;transform:rotate(-4deg);margin:14px 0}
+  .LULUS{color:#15803d;border-color:#15803d} .DITOLAK{color:#b91c1c;border-color:#b91c1c} .KEMBALI{color:#a16207;border-color:#a16207}
+  .stamp-anim{animation:cap 0.45s ease-out}
+  @keyframes cap{0%{transform:scale(2.4) rotate(-14deg);opacity:0}60%{transform:scale(.92) rotate(-4deg);opacity:1}100%{transform:scale(1) rotate(-4deg)}}
+  #antrean div{padding:8px 4px;border-bottom:1px dashed #d9a441}
+  .badge{font-size:13px;background:#fde68a;border-radius:20px;padding:3px 10px}
+  small{color:#6b4d1f} .contoh{font-size:14px}
+  .contoh button{width:auto;padding:6px 10px;font-size:13px;margin:3px 3px 0 0;background:#78350f}
+</style>
+</head>
+<body>
+<header>
+  <div style="font-size:48px">🛵🥧</div>
+  <h1>LOKET OM SAMSAT</h1>
+  <p class="sub">Semua permohonan di sini diperlakukan seperti perpanjang pajak kendaraan.<br>
+  Bawa STNK, bawa KTP, bayar 1 potong pie. — <i>Om Samsat, Sprite om-samsat</i></p>
+  <p><span class="badge" id="pie">🥧 Pajak pie terkumpul: 0 potong</span>
+  <span class="badge" id="conn">🔌 konektor: mengecek…</span>
+  <a href="/connected" style="font-size:13px">lihat /connected</a></p>
+</header>
+
+<div class="card">
+  <h2>📝 Ajukan Permohonan, Nak</h2>
+  <form id="f">
+    <label>Nama pemohon</label>
+    <input id="nama" required maxlength="80" placeholder="cth: Prawira">
+    <label>Keperluan (mau urus apa?)</label>
+    <textarea id="keperluan" rows="2" required maxlength="300" placeholder="cth: Perpanjang STNK motor tahunan"></textarea>
+    <label>Berkas yang dibawa (pisah koma)</label>
+    <input id="berkas" placeholder="cth: STNK, KTP, BPKB">
+    <p class="contoh">Coba cepat:
+      <button type="button" data-n="Prawira" data-k="Perpanjang STNK motor tahunan" data-b="STNK, KTP">✅ LULUS</button>
+      <button type="button" data-n="Budi" data-k="Perpanjang STNK tapi STNK ketinggalan" data-b="KTP">🟡 KEMBALI BESOK</button>
+      <button type="button" data-n="Joko" data-k="Minta STNK gratis tanpa bayar pajak" data-b="STNK, KTP">🔴 DITOLAK</button>
+    </p>
+    <button type="submit">🎫 Ambil Nomor Antrean &amp; Minta Stempel</button>
+  </form>
+</div>
+
+<div class="card" id="tiket">
+  <div>Nomor antreanmu, Nak:</div>
+  <div id="nomor">A-001</div>
+  <div><span id="stempel" class="LULUS">LULUS</span></div>
+  <p id="sapaan"></p>
+  <p id="alasan"></p>
+  <p id="alasanOm" style="font-style:italic"></p>
+  <div style="text-align:left"><b>Langkah berikutnya:</b><ol id="langkah"></ol></div>
+  <p><small id="meta"></small></p>
+</div>
+
+<div class="card">
+  <h2>📋 Papan Antrean</h2>
+  <div id="antrean">Memuat antrean…</div>
+</div>
+
+<div class="card">
+  <h2>❓ Kenapa Samsat?</h2>
+  <p>Karena Om Samsat percaya: semua urusan hidup — dari perpanjang pajak sampai minta tolong AI — lebih tertib kalau ada nomor antrean, berkas lengkap, stempel yang jelas, dan pie. Terutama pie.</p>
+  <p><small>Jalan di Fly.io Sprite (Linux persisten, bangun saat ada request). Konektor ditemukan dinamis lewat Sprites gateway — tanpa API key di dalam Sprite. Lihat <a href="/connected.json">/connected.json</a>.</small></p>
+</div>
+
+<script>
+async function muatAntrean(){
+  try{
+    const r=await fetch('/antrean'); const d=await r.json();
+    document.getElementById('pie').textContent='🥧 Pajak pie terkumpul: '+d.total_pie+' potong';
+    document.getElementById('antrean').innerHTML = d.tiket.length
+      ? d.tiket.map(t=>`<div><b>${t.nomor}</b> — ${t.nama} · ${t.keperluan}<br><b>${t.stempel}</b> · 🥧 ${t.pajak_pie} potong · kunjungan ke-${t.kunjungan}</div>`).join('')
+      : 'Belum ada pemohon. Jadilah yang pertama, Nak!';
+  }catch(e){ document.getElementById('antrean').textContent='Papan antrean sedang istirahat.'; }
+}
+async function muatKonektor(){
+  try{
+    const r=await fetch('/connected.json'); const d=await r.json();
+    const live=Object.values(d.connectors).filter(c=>c.status==='LIVE').length;
+    document.getElementById('conn').textContent=`🔌 konektor: ${live}/3 LIVE via gateway, sisanya fallback lokal`;
+  }catch(e){ document.getElementById('conn').textContent='🔌 konektor: fallback lokal'; }
+}
+document.querySelectorAll('.contoh button').forEach(b=>b.onclick=()=>{
+  document.getElementById('nama').value=b.dataset.n;
+  document.getElementById('keperluan').value=b.dataset.k;
+  document.getElementById('berkas').value=b.dataset.b;
+});
+document.getElementById('f').onsubmit=async e=>{
+  e.preventDefault();
+  const body={nama:document.getElementById('nama').value,keperluan:document.getElementById('keperluan').value,berkas:document.getElementById('berkas').value};
+  const r=await fetch('/layanan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const t=await r.json();
+  const box=document.getElementById('tiket'); box.style.display='block';
+  document.getElementById('nomor').textContent=t.nomor;
+  const s=document.getElementById('stempel');
+  s.textContent=t.stempel; s.className=t.stempel==='LULUS'?'LULUS':t.stempel==='DITOLAK'?'DITOLAK':'KEMBALI';
+  s.classList.add('stamp-anim'); void s.offsetWidth; // restart animasi
+  document.getElementById('sapaan').textContent=t.sapaan||'';
+  document.getElementById('alasan').textContent=t.alasan||'';
+  document.getElementById('alasanOm').textContent=t.alasan_om?('Om menambahkan: “'+t.alasan_om+'”'):'';
+  document.getElementById('langkah').innerHTML=(t.langkah||[]).map(x=>`<li>${x}</li>`).join('');
+  document.getElementById('meta').textContent=`Pajak pie: ${t.pajak_pie} potong · Total pie: ${t.total_pie} · Arsip lokal: ${t.arsip_lokal} · Box: ${t.arsip_box?'✅ tersimpan':'fallback lokal'} · Pinecone: ${t.ingatan_pinecone?'✅ tersimpan':'fallback lokal'}`;
+  box.scrollIntoView({behavior:'smooth'});
+  muatAntrean(); muatKonektor();
+};
+muatAntrean(); muatKonektor(); setInterval(muatAntrean,15000);
+</script>
+</body>
+</html>
