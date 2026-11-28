@@ -1,7 +1,6 @@
 # SUBMIT.md — Hacksgiving 2026 submission pack (Om Samsat)
 
-> Do NOT submit the Google Form from this file alone — the post link is still
-> TODO. Fill the form only after the post exists.
+> Post link is now live (LinkedIn, 28 Nov 2026 22:37 WITA). Ready to submit the Google Form.
 
 ## Agent name
 
@@ -46,7 +45,7 @@ https://github.com/Prawira97/om-samsat
 
 ## Post link (X / Bluesky / LinkedIn / Reddit, tagging @flydotio)
 
-TODO — not yet made. Post the demo and tag @flydotio, then paste the link here.
+https://www.linkedin.com/feed/update/urn:li:activity:7532452690073858049/ — LinkedIn post by Yudhi Prawira, 28 Nov 2026 22:37 WITA, text includes "@flydotio" (LinkedIn did not offer a linked Fly.io mention, so it appears as plain text) and #Hacksgiving, with live demo + code links.
 
 ## Submit form
 
@@ -61,5 +60,5 @@ Winners announced Tue 1 Dec 2026.
 - [x] Uses ≥1 Sprites connector (Fly.io Machines, LIVE)
 - [x] Code public on GitHub
 - [x] Demo: live URL + transcript
-- [ ] Post tagging @flydotio
+- [x] Post tagging @flydotio (LinkedIn, see above)
 - [ ] Google Form submitted

@@ -14,7 +14,7 @@ Built for **Fly.io Hacksgiving 2026** — chasing the **Weird Uncle Award ($1,00
 | Runs on a Sprite | ✅ `sprite-env services create om-samsat --cmd node --args server.js --http-port 8080` (verified syntax, [Sprites services docs](https://docs.fly.io/sprites/concepts/services)) |
 | Uses ≥1 Sprites connector | ✅ **Fly.io Machines — LIVE** via Sprite Gateway (see `/connected.json`: `connections_discovered: 1`, `flymachines.status: LIVE`). OpenRouter/Box/Pinecone are wired with honest LOCAL_FALLBACK until attached. All discovered dynamically via `GET https://api.sprites.dev/v1/gateway/list`, zero API keys in code/env (see `/connected`) |
 | Built during Hacksgiving week | ✅ 28 Nov 2026 |
-| Demo + code + description | ✅ This repo + `DEMO.md` + post on X tagging @flydotio |
+| Demo + code + description | ✅ This repo + `DEMO.md` + LinkedIn post 28 Nov 2026: https://www.linkedin.com/feed/update/urn:li:activity:7532452690073858049/ (text includes @flydotio; LinkedIn did not offer a linked Fly.io mention) |
 
 ## How it works
 
