@@ -1,0 +1,65 @@
+# SUBMIT.md — Hacksgiving 2026 submission pack (Om Samsat)
+
+> Do NOT submit the Google Form from this file alone — the post link is still
+> TODO. Fill the form only after the post exists.
+
+## Agent name
+
+Om Samsat
+
+## What does it do? (1–2 sentences)
+
+Om Samsat is a personal agent that lives on a Fly.io Sprite and treats every
+request like an Indonesian vehicle-tax renewal at Samsat: it hands you a queue
+number, demands your STNK, stamps your request LULUS / DITOLAK / KEMBALI
+BESOK, and charges 1 slice of pie as tax — while remembering repeat visitors
+and archiving the stamped permit.
+
+## Connector used
+
+**Fly.io Machines — LIVE**, via the Sprites gateway (read-only).
+`GET /connected.json` on the live Sprite shows `connections_discovered: 1`
+and `flymachines.status: LIVE`. On every `POST /layanan` Om runs a "Cek
+Mesin" step: read-only `GET {gateway_base_url}/v1/apps?org_slug=prawira-official`
+through the gateway. No API keys anywhere in code or env
+(`rawApiKeysInEnv: 0`). OpenRouter / Box / Pinecone are wired with honest
+LOCAL_FALLBACK until attached — the OpenRouter connector has no 1-click
+managed option (it asks for an `sk-or-` key), which is why Fly.io Machines
+(Fly-generated read-only token, no key entered) is the live connector.
+
+## Code link
+
+https://github.com/Prawira97/om-samsat
+
+## Demo link
+
+- Live demo (interactive loket): https://om-samsat-b64ee.sprites.app
+- Live connector proof: https://om-samsat-b64ee.sprites.app/connected.json
+- Fresh curl transcript (28 Nov 2026 22:28 WITA): `evidence/demo-transcript-2026-11-28.md`
+  in the repo — `GET /health`, `GET /connected.json`, `POST /layanan`
+  (Budi, test ticket A-003, LULUS, `cek_mesin.live: true`), `GET /`.
+- Demo script (60 seconds): `DEMO.md`
+- Note: no video file was produced — headless Chrome on this VM cannot reach
+  the public internet (egress proxy: `ERR_TUNNEL_CONNECTION_FAILED` /
+  `ERR_SSL_PROTOCOL_ERROR`, 2 attempts). The live Sprite URL is the demo:
+  open it, click a one-click example, watch the stamp.
+
+## Post link (X / Bluesky / LinkedIn / Reddit, tagging @flydotio)
+
+TODO — not yet made. Post the demo and tag @flydotio, then paste the link here.
+
+## Submit form
+
+https://docs.google.com/forms/d/e/1FAIpQLSfZ_xearoDOSRXI3VjAbM4BJlObUdxSFO0SDwyZ8G6M2lapRQ/viewform
+
+Deadline: 11:59 PM Pacific, Sunday 29 Nov 2026 (= Mon 30 Nov 2026 15:59 WITA).
+Winners announced Tue 1 Dec 2026.
+
+## Checklist
+
+- [x] Runs on a Sprite (https://om-samsat-b64ee.sprites.app, public)
+- [x] Uses ≥1 Sprites connector (Fly.io Machines, LIVE)
+- [x] Code public on GitHub
+- [x] Demo: live URL + transcript
+- [ ] Post tagging @flydotio
+- [ ] Google Form submitted
