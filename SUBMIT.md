@@ -61,4 +61,4 @@ Winners announced Tue 1 Dec 2026.
 - [x] Code public on GitHub
 - [x] Demo: live URL + transcript
 - [x] Post tagging @flydotio (LinkedIn, see above)
-- [ ] Google Form submitted
+- [x] Google Form submitted 28 Nov 2026 22:45 WITA — confirmation "Jawaban Anda telah direkam", formResponse URL https://docs.google.com/forms/u/0/d/e/1FAIpQLSfZ_xearoDOSRXI3VjAbM4BJlObUdxSFO0SDwyZ8G6M2lapRQ/formResponse
